@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="theme-color" content="#060a14" />
+		<meta
+			name="description"
+			content="Labyrinth — a minimalist maze game. Guide the light through a procedurally generated maze with your arrow keys."
+		/>
+		<title>Labyrinth</title>
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	</head>
+	<body>
+		<main class="shell">
+			<header class="masthead">
+				<div class="brand">
+					<svg class="logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+						<rect
+							x="1"
+							y="1"
+							width="46"
+							height="46"
+							rx="13"
+							stroke="url(#mark-stroke)"
+							stroke-width="1.5"
+							opacity="0.7"
+						/>
+						<path
+							d="M12 36V16a4 4 0 0 1 4-4h20"
+							stroke="url(#mark-stroke)"
+							stroke-width="2"
+							stroke-linecap="round"
+						/>
+						<path
+							d="M12 24h10a4 4 0 0 1 4 4v8h10"
+							stroke="url(#mark-stroke)"
+							stroke-width="2"
+							stroke-linecap="round"
+						/>
+						<circle cx="33" cy="15" r="3" fill="#fb7185" />
+						<circle cx="33" cy="15" r="6" stroke="rgba(251, 113, 133, 0.35)" stroke-width="1.5" />
+						<defs>
+							<linearGradient id="mark-stroke" x1="4" y1="4" x2="44" y2="44">
+								<stop stop-color="#67e8f9" />
+								<stop offset="1" stop-color="#a78bfa" />
+							</linearGradient>
+						</defs>
+					</svg>
+					<div>
+						<h1>Labyrinth</h1>
+						<p class="tagline">Guide the light to the beacon</p>
+					</div>
+				</div>
+				<dl class="stats" aria-label="Game statistics">
+					<div class="stat">
+						<dt>Level</dt>
+						<dd id="stat-level">1</dd>
+					</div>
+					<div class="stat">
+						<dt>Moves</dt>
+						<dd id="stat-moves">0</dd>
+					</div>
+					<div class="stat">
+						<dt>Time</dt>
+						<dd id="stat-time">0.0s</dd>
+					</div>
+				</dl>
+			</header>
+
+			<section class="board" aria-label="Maze board">
+				<canvas
+					id="maze"
+					role="img"
+					aria-label="A maze. Move the cyan dot with the arrow keys to reach the pink beacon."
+				></canvas>
+				<div class="banner" id="banner" aria-hidden="true">
+					<div class="banner-card">
+						<span class="banner-kicker" id="banner-kicker">Level 1</span>
+						<span class="banner-title">Beacon reached</span>
+						<span class="banner-detail" id="banner-detail"></span>
+					</div>
+				</div>
+				<noscript>
+					<p class="noscript">This game needs JavaScript enabled to generate its mazes.</p>
+				</noscript>
+			</section>
+
+			<footer class="foot">
+				<div class="foot-row">
+					<p class="hint">
+						<span class="hint-keys">
+							Use <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd
+							><kbd>S</kbd><kbd>D</kbd>
+							to move
+						</span>
+						<span class="hint-touch">Swipe or tap to move</span>
+					</p>
+					<button class="restart" id="restart" type="button">
+						New maze
+						<kbd>R</kbd>
+					</button>
+				</div>
+				<div class="touchpad" role="group" aria-label="Touch controls">
+					<button type="button" data-dir="up" aria-label="Move up">↑</button>
+					<button type="button" data-dir="left" aria-label="Move left">←</button>
+					<span class="pad-center" aria-hidden="true"></span>
+					<button type="button" data-dir="right" aria-label="Move right">→</button>
+					<button type="button" data-dir="down" aria-label="Move down">↓</button>
+				</div>
+			</footer>
+		</main>
+
+		<div class="sr-only" id="live" role="status" aria-live="polite"></div>
+		<script type="module" src="/src/client/main.ts"></script>
+	</body>
+</html>
